@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EEE Lab Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>⚡ Laboratory Equipment Manager</h1>
+
+    <div class="content">
+        <div class="left-panel">
+            <h3>Add New Equipment</h3>
+            <form action="/add" method="POST">
+                <label>Equipment Name</label>
+                <input type="text" name="name" placeholder="e.g. CRO Machine 01" required>
+
+                <label>Current Status</label>
+                <select name="status">
+                    <option value="Working">Working</option>
+                    <option value="Damaged">Damaged</option>
+                    <option value="Maintenance">Maintenance</option>
+                </select>
+
+                <button type="submit" class="add-btn">Add to Inventory</button>
+            </form>
+        </div>
+
+        <div class="right-panel">
+            <h3>Current Inventory</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in equipment %}
+                    <tr>
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.name }}</td>
+                        <td><span class="badge {{ item.status }}">{{ item.status }}</span></td>
+                        <td>
+                            <a href="/delete/{{ item.id }}" class="delete-btn">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

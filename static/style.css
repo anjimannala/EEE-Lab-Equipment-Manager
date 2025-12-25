@@ -1,0 +1,49 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 900px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h1 { color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+/* Layout: Two columns (Form Left, Table Right) */
+.content { display: flex; gap: 30px; margin-top: 20px; }
+.left-panel { flex: 1; padding-right: 20px; border-right: 1px solid #eee; }
+.right-panel { flex: 2; }
+
+/* Form Styling */
+input, select {
+    width: 100%; padding: 10px; margin: 10px 0;
+    border: 1px solid #ddd; border-radius: 5px;
+}
+button.add-btn {
+    width: 100%; padding: 10px; background: #28a745; color: white;
+    border: none; border-radius: 5px; cursor: pointer; font-size: 16px;
+}
+button.add-btn:hover { background: #218838; }
+
+/* Table Styling */
+table { width: 100%; border-collapse: collapse; }
+th { background: #f8f9fa; text-align: left; padding: 10px; border-bottom: 2px solid #ddd; }
+td { padding: 10px; border-bottom: 1px solid #eee; }
+
+/* Status Badges */
+.badge { padding: 5px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+.Working { background: #d4edda; color: #155724; }
+.Damaged { background: #f8d7da; color: #721c24; }
+
+.delete-btn {
+    background: #dc3545; color: white; border: none;
+    padding: 5px 10px; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 12px;
+}
